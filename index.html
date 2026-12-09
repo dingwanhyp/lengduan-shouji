@@ -1,0 +1,1523 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>冷鍛手記 — 套筒與手工具的工作筆記</title>
+    <style>
+      :root {
+        --bg: #f4f4f1;
+        --surface: #ffffff;
+        --surface-2: #ececea;
+        --ink: #1c1c1a;
+        --ink-2: #4c4c48;
+        --muted: #8a8a84;
+        --line: #dcdcd6;
+        --accent: #e8490f;
+        --accent-dark: #c53a08;
+        --accent-soft: #fdeee7;
+        --ok: #3e7d3a;
+        --radius: 10px;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Noto Sans TC", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+      }
+      button, input, select, textarea { font: inherit; color: inherit; }
+      button { cursor: pointer; }
+      a { color: var(--accent); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px 72px; }
+
+      /* ---------- header ---------- */
+      header.site {
+        border-bottom: 2px solid var(--ink);
+        padding: 34px 0 0;
+        margin-bottom: 8px;
+      }
+      .site-name {
+        font-size: 38px;
+        font-weight: 800;
+        letter-spacing: .04em;
+        line-height: 1.2;
+        color: var(--accent);
+        margin: 0;
+      }
+      .site-name a { color: var(--accent); }
+      .site-name a:hover { text-decoration: none; }
+      .site-tag { color: var(--ink-2); font-size: 14.5px; margin: 6px 0 18px; }
+      nav.main {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 6px;
+        padding-bottom: 14px;
+      }
+      nav.main button {
+        background: none;
+        border: none;
+        padding: 8px 12px;
+        min-height: 40px;
+        font-size: 15.5px;
+        font-weight: 600;
+        color: var(--ink-2);
+        border-radius: 6px;
+      }
+      nav.main button:hover { color: var(--accent); }
+      nav.main button.active { color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); border-radius: 6px 6px 0 0; }
+
+      /* ---------- generic ---------- */
+      .view { display: none; }
+      .view.on { display: block; }
+      h2.page-title {
+        font-size: 27px;
+        font-weight: 800;
+        color: var(--accent);
+        margin: 26px 0 6px;
+        letter-spacing: .02em;
+      }
+      .page-sub { color: var(--ink-2); font-size: 15px; margin: 0 0 22px; }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 20px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 42px;
+        padding: 8px 18px;
+        border-radius: 7px;
+        border: 1px solid var(--ink);
+        background: var(--ink);
+        color: #fff;
+        font-weight: 600;
+        font-size: 15px;
+      }
+      .btn:hover { background: #000; }
+      .btn.accent { background: var(--accent); border-color: var(--accent); }
+      .btn.accent:hover { background: var(--accent-dark); }
+      .btn.ghost { background: var(--surface); color: var(--ink); border-color: var(--line); }
+      .btn.ghost:hover { border-color: var(--ink-2); background: var(--surface); }
+      .btn.small { min-height: 38px; padding: 6px 13px; font-size: 14px; }
+      .btn.danger { color: #b3261e; }
+      input[type="text"], input[type="number"], input[type="time"], select, textarea {
+        min-height: 42px;
+        padding: 8px 11px;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        background: var(--surface);
+        width: 100%;
+      }
+      input:focus, select:focus, textarea:focus, button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      textarea { resize: vertical; line-height: 1.6; }
+      .row { display: flex; gap: 10px; flex-wrap: wrap; }
+      .row > * { flex: 1 1 auto; }
+      .icon-btn {
+        min-width: 38px; min-height: 38px;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid transparent; background: none; border-radius: 7px;
+        color: var(--muted); font-size: 17px; padding: 4px 8px;
+      }
+      .icon-btn:hover { color: #b3261e; border-color: var(--line); }
+      .empty { color: var(--muted); font-size: 14.5px; padding: 14px 2px; }
+
+      /* ---------- article list ---------- */
+      .post-item { padding: 20px 0 18px; border-bottom: 1px dashed var(--line); }
+      .post-item:first-of-type { padding-top: 10px; }
+      .post-meta { font-size: 13px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+      .post-cat {
+        font-size: 12px; font-weight: 700; letter-spacing: .06em;
+        color: var(--accent); border: 1px solid var(--accent);
+        border-radius: 999px; padding: 1px 9px; line-height: 1.7;
+      }
+      .post-item h3 { font-size: 21px; margin: 6px 0 6px; line-height: 1.45; font-weight: 700; }
+      .post-item h3 a { color: var(--ink); }
+      .post-item h3 a:hover { color: var(--accent); text-decoration: none; }
+      .post-item p { margin: 0; color: var(--ink-2); font-size: 15px; }
+      .list-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+      .list-head .count { color: var(--muted); font-size: 13.5px; }
+
+      /* ---------- 文章篩選 ---------- */
+      .filter-bar { margin: 4px 0 6px; }
+      .filter-search { margin-bottom: 12px; }
+      .cat-filter { display: flex; flex-wrap: wrap; gap: 8px; }
+      .cat-filter button {
+        min-height: 40px; padding: 6px 16px;
+        border: 1px solid var(--line); background: var(--surface);
+        border-radius: 999px; font-weight: 700; font-size: 14.5px; color: var(--ink-2);
+      }
+      .cat-filter button:hover { border-color: var(--ink-2); }
+      .cat-filter button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .filter-empty { color: var(--muted); font-size: 14.5px; padding: 18px 2px; }
+
+      /* ---------- article page ---------- */
+      .back-link { display: inline-block; padding: 10px 4px; min-height: 40px; font-size: 15px; font-weight: 600; }
+      article.full h1 { font-size: 30px; line-height: 1.4; margin: 8px 0 10px; font-weight: 800; }
+      article.full .post-meta { margin-bottom: 20px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+      article.full .body p { margin: 0 0 1.1em; font-size: 16.5px; }
+      article.full .body h3 { font-size: 19px; margin: 1.6em 0 .5em; font-weight: 700; }
+      article.full .body ul { margin: 0 0 1.1em; padding-left: 1.4em; }
+      article.full .body li { margin-bottom: .35em; }
+      article.full figure { margin: 22px 0; text-align: center; }
+      article.full figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+      .prevnext { display: flex; justify-content: space-between; gap: 12px; margin-top: 34px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; flex-wrap: wrap; }
+      .prevnext span { color: var(--muted); }
+
+      /* ---------- calculator ---------- */
+      .shape-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .shape-picker button {
+        min-height: 46px; padding: 8px 18px;
+        border: 1px solid var(--line); background: var(--surface);
+        border-radius: 999px; font-weight: 700; font-size: 15.5px; color: var(--ink-2);
+      }
+      .shape-picker button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+      @media (max-width: 620px) { .calc-grid { grid-template-columns: 1fr; } }
+      .field label { display: block; font-size: 13.5px; font-weight: 700; color: var(--ink-2); margin-bottom: 5px; letter-spacing: .03em; }
+      .field { margin-bottom: 14px; }
+      .field .unit-note { font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+      .calc-figure { background: var(--surface-2); border-radius: var(--radius); padding: 16px; text-align: center; }
+      .calc-figure svg { max-width: 100%; height: auto; }
+      .calc-figure .fig-cap { font-size: 13px; color: var(--ink-2); margin-top: 8px; }
+      .result-box { margin-top: 18px; background: var(--accent-soft); border: 1px solid #f3c9b4; border-radius: var(--radius); padding: 16px 18px; }
+      .result-box .big { font-size: 30px; font-weight: 800; color: var(--accent-dark); line-height: 1.3; font-variant-numeric: tabular-nums; }
+      .result-box .sub { font-size: 14.5px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+      .formula { font-family: ui-monospace, "Courier New", monospace; font-size: 13.5px; background: var(--surface-2); border-radius: 7px; padding: 10px 12px; margin-top: 14px; color: var(--ink-2); overflow-wrap: anywhere; }
+      .calc-msg { border-radius: 7px; padding: 10px 12px; margin-top: 14px; font-size: 14.5px; font-weight: 600; line-height: 1.6; }
+      .calc-msg.error { background: #fdecea; border: 1px solid #e0a49d; color: #b3261e; }
+      .calc-msg.warn { background: #fdf6e0; border: 1px solid #e3cf8d; color: #7c5e00; }
+      .calc-msg.info { background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2); font-weight: 400; }
+      input.derived { background: var(--accent-soft); border-color: var(--accent); border-style: dashed; }
+      .derived-tag { color: var(--accent-dark); font-weight: 700; white-space: nowrap; }
+      .qty-row { display: flex; align-items: end; gap: 12px; flex-wrap: wrap; }
+      .qty-row .field { flex: 1 1 140px; margin-bottom: 0; }
+
+      /* ---------- workbench ---------- */
+      .wb-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+      .wb-tabs button {
+        min-height: 44px; padding: 8px 16px;
+        border: 1px solid var(--line); background: var(--surface);
+        border-radius: 8px; font-weight: 700; font-size: 15px; color: var(--ink-2);
+      }
+      .wb-tabs button.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+      .wb-panel { display: none; }
+      .wb-panel.on { display: block; }
+      .wb-panel h3.panel-title { margin: 2px 0 14px; font-size: 19px; font-weight: 800; }
+      .wb-panel h3.panel-title .today { color: var(--accent); }
+
+      .todo-item, .sched-item, .proj-item {
+        display: flex; align-items: center; gap: 11px;
+        padding: 10px 4px; border-bottom: 1px solid var(--line);
+      }
+      .todo-item:last-child, .sched-item:last-child, .proj-item:last-child { border-bottom: none; }
+      .tick {
+        flex: 0 0 auto; width: 26px; height: 26px; min-height: 26px;
+        border: 2px solid var(--ink-2); border-radius: 6px; background: var(--surface);
+        display: inline-flex; align-items: center; justify-content: center;
+        color: #fff; font-size: 15px; line-height: 1; padding: 0;
+      }
+      .tick.done { background: var(--ok); border-color: var(--ok); }
+      .todo-text { flex: 1 1 auto; font-size: 15.5px; overflow-wrap: anywhere; }
+      .todo-text.done { color: var(--muted); text-decoration: line-through; }
+      .sched-time { flex: 0 0 auto; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--accent-dark); min-width: 52px; }
+      .sched-text { flex: 1 1 auto; overflow-wrap: anywhere; }
+
+      .proj-item { align-items: flex-start; }
+      .proj-main { flex: 1 1 auto; min-width: 0; }
+      .proj-name { font-weight: 700; font-size: 15.5px; overflow-wrap: anywhere; }
+      .proj-note { font-size: 13.5px; color: var(--ink-2); overflow-wrap: anywhere; }
+      .proj-bar { height: 8px; background: var(--surface-2); border-radius: 99px; margin-top: 7px; overflow: hidden; }
+      .proj-bar i { display: block; height: 100%; background: var(--accent); border-radius: 99px; }
+      .proj-ctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+      .proj-ctl select { width: auto; min-height: 38px; font-size: 14px; }
+      .proj-ctl input[type="range"] { flex: 1 1 110px; accent-color: var(--accent); min-height: 38px; }
+      .status-tag { font-size: 12px; font-weight: 700; border-radius: 999px; padding: 2px 10px; background: var(--surface-2); color: var(--ink-2); white-space: nowrap; }
+      .status-tag.doing { background: var(--accent-soft); color: var(--accent-dark); }
+      .status-tag.done { background: #e6f2e4; color: var(--ok); }
+
+      .notes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
+      .note-card { background: #fffbe8; border: 1px solid #eadfae; border-radius: 6px; padding: 13px 14px; min-height: 96px; display: flex; flex-direction: column; }
+      .note-card p { margin: 0; font-size: 14.5px; line-height: 1.65; flex: 1 1 auto; overflow-wrap: anywhere; white-space: pre-wrap; }
+      .note-card .note-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; }
+      .note-card time { font-size: 12px; color: var(--muted); }
+
+      .habit-row { padding: 12px 0; border-bottom: 1px solid var(--line); }
+      .habit-row:last-child { border-bottom: none; }
+      .habit-head { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+      .habit-name { font-weight: 700; flex: 1 1 auto; overflow-wrap: anywhere; }
+      .habit-days { display: flex; gap: 6px; flex-wrap: wrap; }
+      .day-cell {
+        width: 42px; height: 42px; border-radius: 8px;
+        border: 1px solid var(--line); background: var(--surface);
+        font-size: 13px; font-weight: 700; color: var(--muted);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; line-height: 1.25; padding: 0;
+      }
+      .day-cell small { font-size: 10.5px; font-weight: 400; }
+      .day-cell.done { background: var(--ok); border-color: var(--ok); color: #fff; }
+      .day-cell.today { box-shadow: 0 0 0 2px var(--accent); }
+
+      .pomo { text-align: center; padding: 10px 0 4px; }
+      .pomo-clock { font-size: 74px; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: .02em; line-height: 1.15; }
+      .pomo-mode { display: inline-block; font-size: 13.5px; font-weight: 700; letter-spacing: .08em; color: var(--accent); border: 1px solid var(--accent); padding: 3px 14px; border-radius: 999px; margin-bottom: 10px; }
+      .pomo-bar { height: 10px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin: 16px 0 20px; }
+      .pomo-bar i { display: block; height: 100%; background: var(--accent); width: 0%; transition: width .5s linear; }
+      .pomo-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+      .pomo-count { color: var(--ink-2); font-size: 14.5px; margin-top: 16px; }
+      .pomo-durations { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+      .pomo-durations button { min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-weight: 600; color: var(--ink-2); }
+      .pomo-durations button.active { border-color: var(--accent); color: var(--accent); }
+
+      footer.site { margin-top: 54px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13.5px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+      .about-body p { font-size: 16px; }
+      .spec-table { width: 100%; border-collapse: collapse; font-size: 14.5px; margin: 14px 0; }
+      .spec-table th, .spec-table td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .spec-table th { color: var(--ink-2); font-weight: 700; white-space: nowrap; width: 34%; }
+
+      @media (max-width: 560px) {
+        .site-name { font-size: 31px; }
+        article.full h1 { font-size: 25px; }
+        .pomo-clock { font-size: 58px; }
+        .day-cell { width: 40px; height: 40px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <h1 class="site-name"><a href="#" data-nav="home">冷鍛手記</a></h1>
+        <p class="site-tag">套筒與手工具製造的工作筆記 — 材料、成形、模具與現場。</p>
+        <nav class="main" aria-label="主導覽">
+          <button type="button" data-nav="home" class="active">首頁</button>
+          <button type="button" data-nav="calc">重量計算</button>
+          <button type="button" data-nav="work">工作台</button>
+          <button type="button" data-nav="about">關於</button>
+        </nav>
+      </header>
+
+      <!-- 首頁 / 文章列表 -->
+      <main class="view on" id="view-home">
+        <div class="list-head">
+          <h2 class="page-title">文章</h2>
+          <span class="count" id="post-count"></span>
+        </div>
+        <p class="page-sub">冷鍛成形與手工具製造的現場筆記，想到什麼記什麼，慢慢累積。</p>
+        <div class="filter-bar">
+          <div class="filter-search">
+            <input type="text" id="post-search" placeholder="搜尋文章標題或摘要…" autocomplete="off" aria-label="搜尋文章" />
+          </div>
+          <div class="cat-filter" id="cat-filter" role="group" aria-label="文章分類篩選"></div>
+        </div>
+        <div id="post-list"></div>
+        <p class="filter-empty" id="filter-empty" hidden>沒有符合條件的文章，換個分類或關鍵字試試。</p>
+      </main>
+
+      <!-- 文章頁 -->
+      <main class="view" id="view-article">
+        <a class="back-link" href="#" data-nav="home">← 回文章列表</a>
+        <article class="full" id="article-full"></article>
+        <div class="prevnext" id="prevnext"></div>
+      </main>
+
+      <!-- 重量計算 -->
+      <main class="view" id="view-calc">
+        <h2 class="page-title">重量計算</h2>
+        <p class="page-sub">低碳鋼棒料／胚料的理論重量。密度 7.8 g/cm³，輸入單位為毫米（mm），結果為理論值，實際重量會因公差與倒角略有出入。</p>
+
+        <div class="shape-picker" id="shape-picker" role="group" aria-label="形狀選擇"></div>
+
+        <div class="card">
+          <div class="calc-grid">
+            <div>
+              <div class="field">
+                <label for="in-d" id="label-d">直徑 D（mm）</label>
+                <input type="number" id="in-d" inputmode="decimal" min="0" step="any" value="19" />
+                <div class="unit-note"><span id="note-d">圓形截面的直徑。</span> <span class="derived-tag" id="tag-in-d" hidden>（推算值）</span></div>
+              </div>
+              <div class="field" id="field-flat-w" hidden>
+                <label for="in-flat-w">扁對邊 W（mm）</label>
+                <input type="number" id="in-flat-w" inputmode="decimal" min="0" step="any" value="16" />
+                <div class="unit-note">圓兩側各切一刀後，兩平行切面之間的距離；不可大於圓外徑。</div>
+              </div>
+              <div class="field" id="field-cone-d2" hidden>
+                <label for="in-cone-d2">小頭直徑 d（mm）</label>
+                <input type="number" id="in-cone-d2" inputmode="decimal" min="0" step="any" value="12" />
+                <div class="unit-note"><span id="note-cone-d2">錐形小頭的直徑，可為 0（此時為完整圓錐）。</span> <span class="derived-tag" id="tag-in-cone-d2" hidden>（推算值）</span></div>
+              </div>
+              <div class="field" id="field-cone-ang" hidden>
+                <label for="in-cone-ang">錐角 θ（°）</label>
+                <input type="number" id="in-cone-ang" inputmode="decimal" min="0" step="any" placeholder="留空自動推算" />
+                <div class="unit-note"><span id="note-cone-ang">包含角，單位為度。大頭、小頭、錐角、長度填任意三個，留空一格自動推算；推算值可直接覆寫。</span> <span class="derived-tag" id="tag-in-cone-ang" hidden>（推算值）</span></div>
+              </div>
+              <div class="field" id="field-diag" hidden>
+                <label for="in-diag">對角尺寸（mm）</label>
+                <input type="number" id="in-diag" inputmode="decimal" min="0" step="any" placeholder="選填，可留空" />
+                <div class="unit-note">選填，可留空。填入時會與對邊尺寸各算一個截面積，取較大者計算重量。</div>
+              </div>
+              <div class="field">
+                <label for="in-l">長度 L（mm）</label>
+                <input type="number" id="in-l" inputmode="decimal" min="0" step="any" value="1" />
+                <div class="unit-note"><span id="note-l">棒料或胚料的長度。</span> <span class="derived-tag" id="tag-in-l" hidden>（推算值）</span></div>
+              </div>
+              <div class="field">
+                <label for="in-density">密度（g/cm³）</label>
+                <input type="number" id="in-density" inputmode="decimal" min="0" step="any" value="7.8" />
+                <div class="unit-note">低碳鋼預設 7.8；換材料時可自行修改。</div>
+              </div>
+              <div class="qty-row">
+                <div class="field">
+                  <label for="in-qty">數量（支）</label>
+                  <input type="number" id="in-qty" inputmode="numeric" min="1" step="1" value="1" />
+                </div>
+              </div>
+              <div class="formula" id="calc-formula"></div>
+              <div class="calc-msg" id="calc-msg" hidden></div>
+            </div>
+            <div>
+              <div class="calc-figure">
+                <div id="calc-svg"></div>
+                <div class="fig-cap" id="calc-figcap"></div>
+              </div>
+              <div class="result-box" aria-live="polite">
+                <div class="sub">單支重量</div>
+                <div class="big" id="res-one">—</div>
+                <div class="sub" id="res-vol">體積 —</div>
+                <div class="sub" id="res-extra"></div>
+                <div class="sub" id="res-total"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- 工作台 -->
+      <main class="view" id="view-work">
+        <h2 class="page-title">工作台</h2>
+        <p class="page-sub">日常辦公的小工具箱：待辦、項目、日程、便籤、習慣與專注，集中在一頁處理。</p>
+
+        <div class="wb-tabs" id="wb-tabs" role="tablist"></div>
+
+        <!-- 今日待辦 -->
+        <section class="wb-panel card" id="panel-todo">
+          <h3 class="panel-title">今日待辦 <span class="today" id="todo-date"></span></h3>
+          <form class="row" id="todo-form">
+            <input type="text" id="todo-input" placeholder="新增一件今天要做的事…" autocomplete="off" />
+            <button class="btn accent" type="submit" style="flex:0 0 auto">新增</button>
+          </form>
+          <div id="todo-list"></div>
+          <p class="empty" id="todo-summary" style="padding-bottom:0"></p>
+        </section>
+
+        <!-- 項目跟進 -->
+        <section class="wb-panel card" id="panel-proj">
+          <h3 class="panel-title">項目跟進</h3>
+          <form id="proj-form">
+            <div class="row">
+              <input type="text" id="proj-name" placeholder="項目名稱，例如：1/2&quot; 套筒新模試作" autocomplete="off" />
+              <select id="proj-status" style="flex:0 1 130px">
+                <option value="未開始">未開始</option>
+                <option value="進行中" selected>進行中</option>
+                <option value="已完成">已完成</option>
+              </select>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <input type="text" id="proj-note" placeholder="備註（選填）：目前進度、下一步…" autocomplete="off" />
+              <button class="btn accent" type="submit" style="flex:0 0 auto">新增項目</button>
+            </div>
+          </form>
+          <div id="proj-list"></div>
+        </section>
+
+        <!-- 日程安排 -->
+        <section class="wb-panel card" id="panel-sched">
+          <h3 class="panel-title">日程安排 <span class="today" id="sched-date"></span></h3>
+          <form class="row" id="sched-form">
+            <input type="time" id="sched-time" style="flex:0 1 130px" required />
+            <input type="text" id="sched-text" placeholder="事項，例如：與模具廠對圖" autocomplete="off" />
+            <button class="btn accent" type="submit" style="flex:0 0 auto">加入</button>
+          </form>
+          <div id="sched-list"></div>
+        </section>
+
+        <!-- 靈感便籤 -->
+        <section class="wb-panel card" id="panel-note">
+          <h3 class="panel-title">靈感便籤</h3>
+          <form id="note-form">
+            <textarea id="note-input" rows="3" placeholder="隨手記下想法、改良點、客訴觀察…"></textarea>
+            <div style="margin-top:10px; text-align:right">
+              <button class="btn accent" type="submit">貼上便籤</button>
+            </div>
+          </form>
+          <div class="notes-grid" id="note-list"></div>
+        </section>
+
+        <!-- 習慣打卡 -->
+        <section class="wb-panel card" id="panel-habit">
+          <h3 class="panel-title">習慣打卡 <span class="today" id="habit-week"></span></h3>
+          <form class="row" id="habit-form">
+            <input type="text" id="habit-input" placeholder="新增習慣，例如：巡視產線、讀圖 30 分鐘" autocomplete="off" />
+            <button class="btn accent" type="submit" style="flex:0 0 auto">新增</button>
+          </form>
+          <div id="habit-list"></div>
+        </section>
+
+        <!-- 番茄專注 -->
+        <section class="wb-panel card" id="panel-pomo">
+          <div class="pomo">
+            <span class="pomo-mode" id="pomo-mode">專注時間</span>
+            <div class="pomo-clock" id="pomo-clock">25:00</div>
+            <div class="pomo-bar"><i id="pomo-fill"></i></div>
+            <div class="pomo-btns">
+              <button class="btn accent" id="pomo-toggle" type="button">開始專注</button>
+              <button class="btn ghost" id="pomo-reset" type="button">重設</button>
+              <button class="btn ghost" id="pomo-skip" type="button">切換休息／專注</button>
+            </div>
+            <div class="pomo-durations" id="pomo-durations">
+              <button type="button" data-min="15">15 分</button>
+              <button type="button" data-min="25" class="active">25 分</button>
+              <button type="button" data-min="45">45 分</button>
+              <button type="button" data-min="60">60 分</button>
+            </div>
+            <p class="pomo-count" id="pomo-count"></p>
+          </div>
+        </section>
+      </main>
+
+      <!-- 關於 -->
+      <main class="view" id="view-about">
+        <h2 class="page-title">關於</h2>
+        <div class="about-body">
+          <p>在冷鍛廠工作多年，每天接觸的是鋼棒、模具和一台台鍛造機。這個小站是我的工作筆記：把材料、成形、熱處理和檢驗上學到的東西記下來，也方便同行交流時隨手翻閱。</p>
+          <p>內容以套筒與手工具為主——從一根低碳鋼棒料，經過切斷、退火、磷化、擠壓成形，到車削、熱處理、電鍍與扭力測試，中間每一步都有值得記下來的細節。</p>
+          <table class="spec-table">
+            <tr><th>主要題材</th><td>冷鍛成形、套筒與手工具製造、模具與材料</td></tr>
+            <tr><th>常用材料</th><td>低碳鋼（SAE 1010／1018）、中碳鋼、鉻釩鋼</td></tr>
+            <tr><th>站內工具</th><td>重量計算（理論重量速查）、個人工作台</td></tr>
+            <tr><th>更新節奏</th><td>不定期，有現場心得就寫</td></tr>
+          </table>
+          <p>文章都是個人經驗整理，數據以廠內實務為準；若有不同看法，歡迎在現場或產線上繼續討論。</p>
+        </div>
+      </main>
+
+      <footer class="site">
+        <span>冷鍛手記 — 套筒與手工具的工作筆記</span>
+        <span id="foot-year"></span>
+      </footer>
+    </div>
+
+    <script>
+      "use strict";
+      /* ================= 文章資料（原創內容） ================= */
+      var ARTICLES = [
+        {
+          id: "cold-forging-basics",
+          title: "冷鍛是什麼：一根鋼棒變成套筒的旅程",
+          date: "2026-11-30",
+          cat: "成形基礎",
+          excerpt: "不加熱、靠模具與壓力把金屬「擠」成形——冷鍛的原理、優點，以及它為什麼特別適合量產套筒這類零件。",
+          body: [
+            "<p>冷鍛，顧名思義是在常溫下成形。把切斷好的鋼棒胚料放進模具，用沖床或多工位鍛造機一壓，金屬像黏土一樣沿著模穴流動，幾秒鐘就得到接近成品外形的工件。和熱鍛相比，它少了加熱爐與氧化皮的麻煩，尺寸精度高、表面光滑，材料利用率也好。</p>",
+            "<h3>為什麼套筒適合冷鍛</h3>",
+            "<p>套筒的外形是典型的軸對稱零件：外面是圓柱或六角，裡面是一個六角孔或十二角孔。這種「外圓內孔」的結構正好是冷鍛擠壓的強項——正擠壓做出外徑，反擠壓沖出內孔，一次成形就能完成大半形狀。後續只需要車削倒角、攻牙或滾齒，再經熱處理與表面處理即可出貨。</p>",
+            "<h3>冷鍛的代價：力量與模具</h3>",
+            "<p>常溫下金屬的變形抗力很大，成形壓力動輒數百噸，模具承受的單位壓力非常高。因此模具材料、熱處理與潤滑缺一不可；材料在成形前通常要先退火軟化，再做磷酸鹽皮膜與皂化潤滑，讓金屬「滑」進模穴而不是「磨」進去。這些前置作業看似繁瑣，卻是冷鍛能量產又穩定的關鍵。</p>",
+            "<h3>現場常說的一句話</h3>",
+            "<p>老師傅常說：冷鍛三分靠機器，七分靠材料與潤滑。胚料硬度不均、皮膜太薄，成形出來不是裂就是尺寸漂移。把前段顧好，後段自然順——這也是這個站想慢慢記錄下來的事。</p>"
+          ]
+        },
+        {
+          id: "hex-bore-forming",
+          title: "套筒的六角孔是怎麼成形的",
+          date: "2026-11-18",
+          cat: "成形基礎",
+          excerpt: "六角孔不是鑽出來的，也不是銑出來的。在冷鍛產線上，它是一支六角沖頭在反擠壓時一次壓出來的。",
+          body: [
+            "<p>第一次進產線的人常有的疑問：套筒裡面那個工整的六角孔，到底是怎麼加工的？答案是——它不是切削出來的，而是在冷鍛反擠壓工站，由一支六角形沖頭直接壓進胚料，把金屬向外擠開成形。</p>",
+            "<h3>反擠壓的流程</h3>",
+            "<p>胚料先經過整形與定位，沖頭下降壓入，金屬沿著沖頭與模穴之間的間隙向上流動，形成杯狀外形，底部留下的就是六角孔。孔的對邊尺寸由沖頭決定，深度由行程控制。整個過程不到一秒，切屑為零。</p>",
+            "<h3>六角孔常見的缺陷</h3>",
+            "<ul><li><strong>孔偏心：</strong>胚料定位不良或前工站外徑不圓，沖頭一壓就歪。</li><li><strong>角部填充不足：</strong>潤滑不良或材料太硬，六個角填不滿，看起來圓圓鈍鈍。</li><li><strong>沖頭崩角：</strong>單位壓力過高或沖頭熱處理不當，是停機換模最常見的原因之一。</li></ul>",
+            "<h3>和切削加工的取捨</h3>",
+            "<p>少量多樣的維修件，用拉床或放電加工做六角孔比較靈活；但到了量產規模，冷鍛一次成形的速度與材料利用率無可取代。選哪種工法，終究回到數量與成本的算盤——先算清楚，再決定把錢花在模具還是工時上。</p>"
+          ]
+        },
+        {
+          id: "steel-choice",
+          title: "材料怎麼選：低碳鋼、中碳鋼與鉻釩鋼",
+          date: "2026-10-26",
+          cat: "材料",
+          excerpt: "成形性、強度、成本，三者永遠在拉鋸。談談套筒與手工具常見的三類鋼材，各自適合站在產線的哪個位置。",
+          body: [
+            "<p>選材料像排班表，沒有最好的，只有最合適的。冷鍛現場最常打交道的三類鋼材，各有各的脾氣。</p>",
+            "<h3>低碳鋼：好成形，先求做得出來</h3>",
+            "<p>SAE 1010、1018 這類低碳鋼含碳量低、延展性好，冷鍛時流動順暢、模具負擔小，成本也低。缺點是強度有限，熱處理後硬度上不去，適合一般套筒、接頭與對扭力要求不高的零件。站內重量計算工具預設的密度 7.8 g/cm³，就是以這類鋼材為準。</p>",
+            "<h3>中碳鋼：強度與成形性的平衡點</h3>",
+            "<p>SAE 1045 等中碳鋼調質後強度明顯提升，是許多扳手、套筒的主力材料。但碳量一高，冷鍛前幾乎一定要球化退火，否則裂紋與模具損耗會讓良率很難看。</p>",
+            "<h3>鉻釩鋼：高階手工具的代名詞</h3>",
+            "<p>加入鉻與釩的合金鋼（如 50CrV4、SAE 6150），韌性與疲勞強度出色，熱處理後兼顧硬度與不脆裂，是專業級套筒與扳手的常見選擇。代價是材料貴、成形窗口窄，對退火與潤滑的要求也最嚴格。</p>",
+            "<h3>一個簡單的判斷順序</h3>",
+            "<p>先看扭力與壽命要求，再看數量與預算，最後回頭確認產線的退火與潤滑能力跟不跟得上。材料選得太保守，成本墊高；選得太勉強，裂紋與客訴會在後面等著。把三者放在同一張表上算，通常答案就清楚了。</p>"
+          ]
+        },
+        {
+          id: "phosphate-lubrication",
+          title: "磷化與皂化：冷鍛潤滑為什麼是前段的命脈",
+          date: "2026-10-05",
+          cat: "表面處理",
+          excerpt: "成形裂紋、模具刮傷、尺寸不穩，十之八九先回頭查潤滑。磷酸鹽皮膜加金屬皂，是冷鍛最經典的潤滑組合。",
+          body: [
+            "<p>冷鍛的單位面壓極高，金屬與模具之間如果沒有一層可靠的潤滑膜，下場就是咬模、刮傷與裂紋。產線最經典的組合，是先在胚料表面生成一層磷酸鹽皮膜，再浸金屬皂液反應成皂化層。</p>",
+            "<h3>皮膜在做什麼</h3>",
+            "<p>磷酸鋅皮膜本身多孔，能像海綿一樣抓住皂液；成形時這層膜被擠壓延展，始終隔在金屬與模具之間，避免直接接觸。它同時把潤滑劑「帶著走」，讓高壓滑動面在整個行程裡都有潤滑可用——這是一般塗油做不到的。</p>",
+            "<h3>現場檢查的幾個要點</h3>",
+            "<ul><li>皮膜重量與外觀：太薄不耐壓，太厚易在成形時剝落塞模。</li><li>皂化槽的濃度與溫度：反應不完全，表面摸起來不滑順。</li><li>退火後的水洗與中和：殘酸會讓皮膜不均，後段全盤受影響。</li></ul>",
+            "<h3>潤滑不良的連鎖反應</h3>",
+            "<p>潤滑一出問題，先是成形力上升、模具溫度升高，接著工件表面出現拉痕，最後沖頭與模仁壽命一起縮短。與其在末段拚命換模，不如每天花十分鐘把皮膜狀態看好——前段穩，後段就穩，這是冷鍛產線最划算的投資。</p>"
+          ]
+        },
+        {
+          id: "die-life-notes",
+          title: "模具壽命筆記：沖頭為什麼總是先壞",
+          date: "2026-09-14",
+          cat: "模具",
+          excerpt: "一副模仁可以打十萬件，沖頭卻三萬件就崩角。從受力、材料與保養三個面向，拆解沖頭短命的原因。",
+          body: [
+            "<p>在冷鍛模組裡，沖頭通常是最先陣亡的零件。它直接承受最高的單位壓力，又細又長，還要反覆承受衝擊與摩擦，壞得比模仁快，其實一點也不奇怪。</p>",
+            "<h3>崩角與磨耗，兩種不同的死法</h3>",
+            "<p>崩角多半來自過載與偏心：胚料硬度不均、定位偏移，都會讓壓力集中在沖頭一側。磨耗則是時間問題——潤滑膜一旦在行程中途破裂，沖頭表面就開始被金屬拉傷，尺寸跟著慢慢變小，最後工件內孔超差。</p>",
+            "<h3>延長壽命的三個方向</h3>",
+            "<ul><li><strong>材料與熱處理：</strong>選用高韌性的粉末高速鋼或硬質合金，硬度不是越高越好，韌性不足反而容易崩。</li><li><strong>表面處理：</strong>氮化、PVD 鍍層（如 TiN、AlCrN）能明顯降低摩擦與咬模機率。</li><li><strong>保養節奏：</strong>固定件數預防性研磨與更換，比打到壞再停線划算得多。</li></ul>",
+            "<h3>把壽命記下來</h3>",
+            "<p>每副模具建立簡單的履歷：上線日期、累計件數、損壞形態與照片。累積幾個月的資料，就能看出哪支沖頭是「體質問題」、哪次損壞是「材料批次問題」。模具管理沒有捷徑，就是記錄、比較、再調整。</p>"
+          ]
+        },
+        {
+          id: "inspection-torque",
+          title: "出貨前的最後一關：硬度、扭力與外觀檢驗",
+          date: "2026-08-23",
+          cat: "品質",
+          excerpt: "套筒做得再漂亮，扭力測試一斷就是退貨。聊聊出貨檢驗的三個基本功，以及抽驗比例背後的邏輯。",
+          body: [
+            "<p>手工具是拿來出力的產品，使用者在意的只有兩件事：合不合規格、會不會斷。出貨檢驗就是把這兩件事在廠內先驗證過一遍。</p>",
+            "<h3>硬度：熱處理的成績單</h3>",
+            "<p>洛氏硬度是最快的驗證方式：太硬容易脆裂，太軟容易變形打滑。每批抽測幾個點位，落在規範帶的中間最理想。若整批偏向一側，通常是淬火溫度或回火時間在示警，要回頭查爐況而不是只挑掉不合格品。</p>",
+            "<h3>扭力測試：破壞性抽驗的意義</h3>",
+            "<p>扭力測試是抽樣破壞試驗：把套筒套上試驗軸，持續加扭直到變形或斷裂，確認破壞扭力高於規範下限且斷口形態正常。斷口若是脆性劈裂，多半是熱處理或材料問題；若是逐漸扭曲變形，則屬正常的韌性破壞。</p>",
+            "<h3>外觀與規格：最便宜也最容易被忽略</h3>",
+            "<p>電鍍起泡、刻字不清、六角孔毛邊——這些不影響強度的問題，卻是客戶開箱的第一印象。用環規、塞規做通止檢驗，配合外觀限度樣本比對，成本不高，卻能把大半客訴擋在廠門之內。品質的邏輯很簡單：在廠內發現問題，永遠比在客戶手上便宜。</p>"
+          ]
+        }
+      ];
+
+      /* ================= 導覽 / 视图切換 ================= */
+      var currentArticle = 0;
+      function showView(name) {
+        var views = ["home", "article", "calc", "work", "about"];
+        views.forEach(function (v) {
+          document.getElementById("view-" + v).classList.toggle("on", v === name);
+        });
+        document.querySelectorAll("nav.main button").forEach(function (b) {
+          b.classList.toggle("active", b.getAttribute("data-nav") === name || (name === "article" && b.getAttribute("data-nav") === "home"));
+        });
+        window.scrollTo(0, 0);
+      }
+      document.querySelectorAll("[data-nav]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          showView(el.getAttribute("data-nav"));
+        });
+      });
+
+      /* ================= 文章列表與內頁 ================= */
+      var listEl = document.getElementById("post-list");
+      var postItems = [];
+      ARTICLES.forEach(function (a, i) {
+        var div = document.createElement("div");
+        div.className = "post-item";
+        div.innerHTML =
+          '<div class="post-meta"><span class="post-cat"></span><time></time></div>' +
+          "<h3><a href=\"#\"></a></h3><p></p>";
+        div.querySelector(".post-cat").textContent = a.cat;
+        div.querySelector("time").textContent = a.date;
+        var link = div.querySelector("h3 a");
+        link.textContent = a.title;
+        div.querySelector("p").textContent = a.excerpt;
+        link.addEventListener("click", function (e) { e.preventDefault(); openArticle(i); });
+        listEl.appendChild(div);
+        postItems.push(div);
+      });
+
+      /* ---------- 分類篩選與搜尋 ---------- */
+      var CATEGORIES = ["全部", "成形基礎", "材料", "表面處理", "模具", "品質"];
+      var activeCat = "全部";
+      var catFilterEl = document.getElementById("cat-filter");
+      CATEGORIES.forEach(function (cat) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = cat;
+        if (cat === activeCat) b.classList.add("active");
+        b.addEventListener("click", function () {
+          activeCat = cat;
+          catFilterEl.querySelectorAll("button").forEach(function (x) {
+            x.classList.toggle("active", x === b);
+          });
+          applyFilter();
+        });
+        catFilterEl.appendChild(b);
+      });
+      var searchEl = document.getElementById("post-search");
+      searchEl.addEventListener("input", applyFilter);
+      function applyFilter() {
+        var kw = searchEl.value.trim().toLowerCase();
+        var shown = 0;
+        ARTICLES.forEach(function (a, i) {
+          var catOk = activeCat === "全部" || a.cat === activeCat;
+          var kwOk = !kw ||
+            a.title.toLowerCase().indexOf(kw) !== -1 ||
+            a.excerpt.toLowerCase().indexOf(kw) !== -1;
+          var show = catOk && kwOk;
+          postItems[i].style.display = show ? "" : "none";
+          if (show) shown++;
+        });
+        document.getElementById("filter-empty").hidden = shown > 0;
+        document.getElementById("post-count").textContent =
+          (activeCat === "全部" && !kw)
+            ? "共 " + ARTICLES.length + " 篇"
+            : "顯示 " + shown + " / " + ARTICLES.length + " 篇";
+      }
+      applyFilter();
+
+      function openArticle(i) {
+        currentArticle = i;
+        var a = ARTICLES[i];
+        var el = document.getElementById("article-full");
+        el.innerHTML =
+          "<h1></h1>" +
+          '<div class="post-meta"><span class="post-cat"></span><time></time></div>' +
+          '<div class="body"></div>';
+        el.querySelector("h1").textContent = a.title;
+        el.querySelector(".post-cat").textContent = a.cat;
+        el.querySelector("time").textContent = a.date;
+        el.querySelector(".body").innerHTML = a.body.join("");
+        var pn = document.getElementById("prevnext");
+        pn.innerHTML = "";
+        if (i > 0) {
+          var prev = document.createElement("a");
+          prev.href = "#"; prev.textContent = "← 較新：" + ARTICLES[i - 1].title;
+          prev.addEventListener("click", function (e) { e.preventDefault(); openArticle(i - 1); });
+          pn.appendChild(prev);
+        } else { pn.appendChild(document.createElement("span")); }
+        if (i < ARTICLES.length - 1) {
+          var next = document.createElement("a");
+          next.href = "#"; next.textContent = "較舊：" + ARTICLES[i + 1].title + " →";
+          next.addEventListener("click", function (e) { e.preventDefault(); openArticle(i + 1); });
+          pn.appendChild(next);
+        }
+        showView("article");
+      }
+
+      document.getElementById("foot-year").textContent = "© " + new Date().getFullYear();
+    </script>
+
+    <script>
+      "use strict";
+      /* ================= 重量計算 ================= */
+      var SHAPES = {
+        round: {
+          name: "圓",
+          dLabel: "直徑 D（mm）",
+          dNote: "圓形截面的直徑。",
+          cap: "圓形截面 × 長度",
+          formula: function (d) { return "截面積 A = π ÷ 4 × D² = " + fmt(Math.PI / 4 * d * d) + " mm²"; },
+          area: function (d) { return Math.PI / 4 * d * d; },
+          svg: '<svg width="220" height="120" viewBox="0 0 220 120" role="img" aria-label="圓形截面示意"><circle cx="60" cy="60" r="38" fill="none" stroke="#e8490f" stroke-width="2.5"/><line x1="22" y1="60" x2="98" y2="60" stroke="#4c4c48" stroke-dasharray="4 3"/><text x="60" y="50" text-anchor="middle" font-size="12" fill="#4c4c48">D</text><rect x="130" y="34" width="70" height="52" fill="none" stroke="#4c4c48" stroke-width="1.5"/><line x1="130" y1="105" x2="200" y2="105" stroke="#4c4c48"/><text x="165" y="118" text-anchor="middle" font-size="12" fill="#4c4c48">L</text></svg>'
+        },
+        flat: {
+          name: "圓扁",
+          dLabel: "圓外徑 D（mm）",
+          dNote: "圓扁的原始圓外徑（兩側切扁前的圓直徑）。",
+          cap: "圓形兩側切扁截面 × 長度"
+        },
+        cone: {
+          name: "錐形",
+          dLabel: "大頭直徑 D（mm）",
+          dNote: "錐形大頭（較大端）的直徑。",
+          cap: "截頭圓錐：大頭 D、小頭 d、錐角 θ、長度 L"
+        },
+        square: {
+          name: "四角",
+          dLabel: "對邊尺寸 S（mm）",
+          dNote: "四角（正方形）的對邊尺寸 S，也就是正方形邊長，截面積＝S²。",
+          cap: "正方形截面（對邊 S）× 長度",
+          formula: function (d) { return "截面積 A = 對邊 S² = " + fmt(d * d) + " mm²"; },
+          area: function (d) { return d * d; },
+          diagFormula: function (dg) { return "截面積 A = 對角² ÷ 2 = " + fmt(dg * dg / 2) + " mm²"; },
+          diagArea: function (dg) { return dg * dg / 2; },
+          svg: '<svg width="220" height="120" viewBox="0 0 220 120" role="img" aria-label="四角截面示意"><rect x="24" y="24" width="72" height="72" fill="none" stroke="#e8490f" stroke-width="2.5"/><line x1="24" y1="110" x2="96" y2="110" stroke="#4c4c48"/><text x="60" y="122" text-anchor="middle" font-size="12" fill="#4c4c48">S</text><rect x="130" y="34" width="70" height="52" fill="none" stroke="#4c4c48" stroke-width="1.5"/><line x1="130" y1="105" x2="200" y2="105" stroke="#4c4c48"/><text x="165" y="118" text-anchor="middle" font-size="12" fill="#4c4c48">L</text></svg>'
+        },
+        hex: {
+          name: "六角",
+          dLabel: "對邊尺寸 S（mm）",
+          dNote: "六角（正六角形）兩平行邊之間的對邊尺寸 S，不是邊長；邊長＝S ÷ √3。",
+          cap: "正六角形截面（對邊 S）× 長度",
+          formula: function (d) { return "截面積 A = (√3 ÷ 2) × 對邊 S² ≈ 0.866 × S² = " + fmt(Math.sqrt(3) / 2 * d * d) + " mm²"; },
+          area: function (d) { return Math.sqrt(3) / 2 * d * d; },
+          diagFormula: function (dg) { return "截面積 A = (3√3 ÷ 8) × 對角² = " + fmt(3 * Math.sqrt(3) / 8 * dg * dg) + " mm²"; },
+          diagArea: function (dg) { return 3 * Math.sqrt(3) / 8 * dg * dg; },
+          svg: '<svg width="220" height="120" viewBox="0 0 220 120" role="img" aria-label="六角截面示意"><polygon points="60,20 94.6,40 94.6,80 60,100 25.4,80 25.4,40" fill="none" stroke="#e8490f" stroke-width="2.5"/><line x1="25.4" y1="60" x2="94.6" y2="60" stroke="#4c4c48" stroke-dasharray="4 3"/><text x="60" y="50" text-anchor="middle" font-size="12" fill="#4c4c48">S</text><polygon points="165,34 195,47 195,73 165,86 135,73 135,47" fill="none" stroke="#4c4c48" stroke-width="1.5"/><line x1="130" y1="105" x2="200" y2="105" stroke="#4c4c48"/><text x="165" y="118" text-anchor="middle" font-size="12" fill="#4c4c48">L</text></svg>'
+        }
+      };
+      var shapeKeys = ["round", "flat", "cone", "square", "hex"];
+      var curShape = "round";
+
+      function fmt(n) {
+        if (!isFinite(n)) return "—";
+        return n.toLocaleString("zh-Hant", { maximumFractionDigits: 2, minimumFractionDigits: 0 });
+      }
+      function fmt2(n) {
+        if (!isFinite(n)) return "—";
+        return n.toLocaleString("zh-Hant", { maximumFractionDigits: 2, minimumFractionDigits: 2 });
+      }
+
+      var picker = document.getElementById("shape-picker");
+      shapeKeys.forEach(function (k) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = SHAPES[k].name;
+        b.setAttribute("data-shape", k);
+        if (k === curShape) b.classList.add("active");
+        b.addEventListener("click", function () {
+          curShape = k;
+          picker.querySelectorAll("button").forEach(function (x) { x.classList.toggle("active", x === b); });
+          calcUpdate();
+        });
+        picker.appendChild(b);
+      });
+
+      var inD = document.getElementById("in-d");
+      var inL = document.getElementById("in-l");
+      var inDensity = document.getElementById("in-density");
+      var inQty = document.getElementById("in-qty");
+      var inFlatW = document.getElementById("in-flat-w");
+      var inConeD2 = document.getElementById("in-cone-d2");
+      var inConeAng = document.getElementById("in-cone-ang");
+      var inDiag = document.getElementById("in-diag");
+      var svgEl = document.getElementById("calc-svg");
+      var formulaEl = document.getElementById("calc-formula");
+      var msgEl = document.getElementById("calc-msg");
+      var resOne = document.getElementById("res-one");
+      var resVol = document.getElementById("res-vol");
+      var resExtra = document.getElementById("res-extra");
+      var resTot = document.getElementById("res-total");
+
+      function setMsg(text, kind) {
+        if (!text) { msgEl.hidden = true; msgEl.textContent = ""; return; }
+        msgEl.hidden = false;
+        msgEl.textContent = text;
+        msgEl.className = "calc-msg " + (kind || "info");
+      }
+      function clearResult() {
+        resOne.textContent = "—";
+        resVol.textContent = "體積 —";
+        resExtra.textContent = "";
+        resTot.textContent = "";
+      }
+      function showWeight(volMm3, rho, qty, extra) {
+        var volCm3 = volMm3 / 1000;
+        var grams = volCm3 * rho;
+        resOne.textContent = fmt2(grams) + " g（" + fmt2(grams / 1000) + " kg）";
+        resVol.textContent = "體積 " + fmt2(volCm3) + " cm³ × 密度 " + rho + " g/cm³";
+        resExtra.textContent = extra || "";
+        resTot.textContent = qty > 1
+          ? "共 " + qty + " 支合計：" + fmt2(grams * qty) + " g（" + fmt2(grams * qty / 1000) + " kg）"
+          : "";
+      }
+      function fmtVal(n) {
+        if (!isFinite(n)) return "";
+        return String(Math.round(n * 10000) / 10000);
+      }
+      function fmt4(n) {
+        if (!isFinite(n)) return "—";
+        return n.toLocaleString("zh-Hant", { maximumFractionDigits: 4, minimumFractionDigits: 0 });
+      }
+
+      /* ---------- 圓 ---------- */
+      function updateRound() {
+        var s = SHAPES.round;
+        var d = parseFloat(inD.value);
+        var L = parseFloat(inL.value);
+        var rho = parseFloat(inDensity.value);
+        var qty = parseInt(inQty.value, 10);
+        svgEl.innerHTML = s.svg;
+        formulaEl.textContent = (isFinite(d) && d > 0) ? s.formula(d) : "請輸入大於 0 的尺寸。";
+        if (!(d > 0) || !(L > 0) || !(rho > 0)) { clearResult(); return; }
+        showWeight(s.area(d) * L, rho, qty, "");
+      }
+
+      /* ---------- 圓扁 ---------- */
+      function flatArea(D, W) {
+        var R = D / 2, h = W / 2;
+        var seg = R * R * Math.acos(h / R) - h * Math.sqrt(Math.max(0, R * R - h * h));
+        return Math.PI * R * R - 2 * seg;
+      }
+      function flatSvg(D, W) {
+        var t = (isFinite(D) && D > 0 && isFinite(W) && W > 0) ? Math.min(1, W / D) : 0.8;
+        var R = 38, cx = 56, cy = 56;
+        var dx = R * t, sy = Math.sqrt(Math.max(0, R * R - dx * dx));
+        function p(x, y) { return (Math.round(x * 10) / 10) + " " + (Math.round(y * 10) / 10); }
+        var path = "M " + p(cx - dx, cy - sy) +
+          " A " + R + " " + R + " 0 0 1 " + p(cx + dx, cy - sy) +
+          " L " + p(cx + dx, cy + sy) +
+          " A " + R + " " + R + " 0 0 1 " + p(cx - dx, cy + sy) + " Z";
+        var rh = Math.max(8, Math.round(52 * t));
+        return '<svg width="220" height="120" viewBox="0 0 220 120" role="img" aria-label="圓扁截面示意">' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + R + '" fill="none" stroke="#c9c9c2" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+          '<path d="' + path + '" fill="none" stroke="#e8490f" stroke-width="2.5"/>' +
+          '<line x1="' + (cx - R) + '" y1="' + cy + '" x2="' + (cx + R) + '" y2="' + cy + '" stroke="#4c4c48" stroke-dasharray="4 3"/>' +
+          '<text x="' + cx + '" y="' + (cy - 6) + '" text-anchor="middle" font-size="12" fill="#4c4c48">D</text>' +
+          '<line x1="' + p(cx - dx, 106).split(" ")[0] + '" y1="106" x2="' + p(cx + dx, 106).split(" ")[0] + '" y2="106" stroke="#4c4c48"/>' +
+          '<text x="' + cx + '" y="119" text-anchor="middle" font-size="12" fill="#4c4c48">W</text>' +
+          '<rect x="128" y="' + (cy - rh / 2) + '" width="72" height="' + rh + '" fill="none" stroke="#4c4c48" stroke-width="1.5"/>' +
+          '<line x1="128" y1="106" x2="200" y2="106" stroke="#4c4c48"/>' +
+          '<text x="164" y="119" text-anchor="middle" font-size="12" fill="#4c4c48">L</text></svg>';
+      }
+      function updateFlat() {
+        var D = parseFloat(inD.value);
+        var W = parseFloat(inFlatW.value);
+        var L = parseFloat(inL.value);
+        var rho = parseFloat(inDensity.value);
+        var qty = parseInt(inQty.value, 10);
+        svgEl.innerHTML = flatSvg(D, W);
+        var fText = "截面積 A = πR² − 2 × [R²·arccos(h/R) − h·√(R²−h²)]（R = D÷2，h = W÷2）";
+        if (!(D > 0)) { formulaEl.textContent = "請輸入大於 0 的圓外徑。"; clearResult(); return; }
+        if (inFlatW.value.trim() === "") {
+          formulaEl.textContent = fText;
+          setMsg("請輸入扁對邊。", "info");
+          clearResult(); return;
+        }
+        if (!(W > 0)) {
+          formulaEl.textContent = fText;
+          setMsg("扁對邊必須大於 0。", "error");
+          clearResult(); return;
+        }
+        if (W > D) {
+          formulaEl.textContent = fText;
+          setMsg("扁對邊不可大於圓外徑", "error");
+          clearResult(); return;
+        }
+        var A = flatArea(D, W);
+        formulaEl.textContent = "截面積 A = πR² − 2×[R²·arccos(h/R) − h·√(R²−h²)] = " + fmt(A) + " mm²（R = " + fmt(D / 2) + "，h = " + fmt(W / 2) + "）";
+        if (!(L > 0) || !(rho > 0)) { clearResult(); return; }
+        showWeight(A * L, rho, qty, "");
+      }
+
+      /* ---------- 錐形 ---------- */
+      var coneDerivedId = null;
+      var coneDerivedText = "";
+      function setDerived(id, text) {
+        clearDerivedMark();
+        coneDerivedId = id;
+        coneDerivedText = text;
+        document.getElementById(id).classList.add("derived");
+        var tag = document.getElementById("tag-" + id);
+        if (tag) tag.hidden = false;
+      }
+      function clearDerivedMark() {
+        if (!coneDerivedId) return;
+        var inp = document.getElementById(coneDerivedId);
+        if (inp) inp.classList.remove("derived");
+        var tag = document.getElementById("tag-" + coneDerivedId);
+        if (tag) tag.hidden = true;
+        coneDerivedId = null;
+        coneDerivedText = "";
+      }
+      function coneValidate(v) {
+        if (v.D2 !== undefined && !(v.D2 >= 0)) return "小頭直徑不可小於 0。";
+        if (v.D1 !== undefined && v.D2 !== undefined && !(v.D1 > v.D2)) return "大頭直徑必須大於小頭直徑。";
+        if (v.D1 !== undefined && v.D2 === undefined && !(v.D1 > 0)) return "大頭直徑必須大於 0。";
+        if (v.L !== undefined && !(v.L > 0)) return "長度必須大於 0。";
+        if (v.ang !== undefined && !(v.ang > 0 && v.ang < 180)) return "錐角必須大於 0 度且小於 180 度。";
+        return null;
+      }
+      function coneSvg(D1, D2) {
+        var ratio = (isFinite(D1) && D1 > 0 && isFinite(D2) && D2 >= 0) ? Math.min(1, D2 / D1) : 0.6;
+        var x1 = 40, x2 = 150, cy = 52, h1 = 60, h2 = h1 * ratio;
+        function n(v) { return Math.round(v * 10) / 10; }
+        var pts = x1 + "," + n(cy - h1 / 2) + " " + x2 + "," + n(cy - h2 / 2) + " " + x2 + "," + n(cy + h2 / 2) + " " + x1 + "," + n(cy + h1 / 2);
+        return '<svg width="220" height="120" viewBox="0 0 220 120" role="img" aria-label="錐形示意">' +
+          '<polygon points="' + pts + '" fill="none" stroke="#e8490f" stroke-width="2.5"/>' +
+          '<text x="26" y="' + (cy + 4) + '" text-anchor="middle" font-size="13" fill="#4c4c48">D</text>' +
+          '<text x="162" y="' + (cy + 4) + '" font-size="13" fill="#4c4c48">d</text>' +
+          '<text x="' + (x2 + 6) + '" y="' + n(cy - h2 / 2 - 4) + '" font-size="13" fill="#c53a08">θ</text>' +
+          '<line x1="' + x1 + '" y1="98" x2="' + x2 + '" y2="98" stroke="#4c4c48"/>' +
+          '<text x="' + ((x1 + x2) / 2) + '" y="113" text-anchor="middle" font-size="12" fill="#4c4c48">L</text></svg>';
+      }
+      function updateCone() {
+        var ids = ["in-d", "in-cone-d2", "in-cone-ang", "in-l"];
+        var keyOf = { "in-d": "D1", "in-cone-d2": "D2", "in-cone-ang": "ang", "in-l": "L" };
+        var vals = {}, blanks = [];
+        ids.forEach(function (id) {
+          var inp = document.getElementById(id);
+          if (inp.value.trim() === "" || coneDerivedId === id) blanks.push(id);
+          else vals[keyOf[id]] = parseFloat(inp.value);
+        });
+        var rho = parseFloat(inDensity.value);
+        var qty = parseInt(inQty.value, 10);
+        svgEl.innerHTML = coneSvg(parseFloat(inD.value), parseFloat(inConeD2.value));
+        formulaEl.textContent = "關係式：tan(θ/2) = (D − d) ÷ (2 × L)；體積 V = π × L ÷ 12 × (D² + D·d + d²)";
+        if (blanks.length >= 2) {
+          setMsg("請填入任意三個尺寸（大頭、小頭、錐角、長度），留空的一格會自動推算。", "info");
+          clearResult();
+          return;
+        }
+        var badNum = false;
+        for (var k in vals) { if (!isFinite(vals[k])) badNum = true; }
+        if (badNum) { setMsg("請輸入有效的數字。", "error"); clearResult(); return; }
+        var err = coneValidate(vals);
+        if (err) { setMsg(err, "error"); clearResult(); return; }
+        var derivedKey = null;
+        if (blanks.length === 1) {
+          derivedKey = keyOf[blanks[0]];
+          var t = Math.tan((vals.ang || 0) / 2 * Math.PI / 180);
+          if (derivedKey === "D2") vals.D2 = vals.D1 - 2 * vals.L * t;
+          else if (derivedKey === "D1") vals.D1 = vals.D2 + 2 * vals.L * t;
+          else if (derivedKey === "L") vals.L = (vals.D1 - vals.D2) / (2 * t);
+          else if (derivedKey === "ang") vals.ang = 2 * Math.atan((vals.D1 - vals.D2) / (2 * vals.L)) * 180 / Math.PI;
+          if (derivedKey === "D2" && vals.D2 < 0) {
+            setMsg("推算出的小頭直徑小於 0，請檢查大頭、錐角與長度。", "error");
+            clearResult(); return;
+          }
+          var err2 = coneValidate(vals);
+          if (err2) { setMsg("推算結果不合理：" + err2, "error"); clearResult(); return; }
+          var written = fmtVal(vals[derivedKey]);
+          document.getElementById(blanks[0]).value = written;
+          setDerived(blanks[0], written);
+          svgEl.innerHTML = coneSvg(vals.D1, vals.D2);
+        }
+        var D1 = vals.D1, D2 = vals.D2, L = vals.L, ang = vals.ang;
+        var vol = Math.PI * L / 12 * (D1 * D1 + D1 * D2 + D2 * D2);
+        var taper = (D1 - D2) / L;
+        formulaEl.textContent = "體積 V = π × L ÷ 12 × (D² + D·d + d²) = " + fmt(vol) + " mm³；tan(θ/2) = (D − d) ÷ (2 × L)";
+        var extra = "錐度 ＝ (D − d) ÷ L ＝ " + fmt4(taper);
+        if (blanks.length === 0) {
+          var angCalc = 2 * Math.atan((D1 - D2) / (2 * L)) * 180 / Math.PI;
+          extra += "；由大頭、小頭、長度算出的錐角 ＝ " + fmt2(angCalc) + "°";
+          if (Math.abs(angCalc - ang) > 0.1) {
+            setMsg("輸入的錐角 " + fmt2(ang) + "° 與算出的 " + fmt2(angCalc) + "° 不一致，重量以大頭、小頭、長度計算。", "warn");
+          }
+        } else if (derivedKey === "ang") {
+          extra += "；錐角 θ ＝ " + fmt2(ang) + "°（推算值）";
+        } else {
+          extra += "；錐角 θ ＝ " + fmt2(ang) + "°";
+        }
+        if (!(rho > 0)) { clearResult(); return; }
+        showWeight(vol, rho, qty, extra);
+      }
+
+      /* ---------- 四角 / 六角（可加對角，取較大截面積） ---------- */
+      function updateSquareHex() {
+        var s = SHAPES[curShape];
+        var mainName = "對邊";
+        var dStr = inD.value.trim(), dgStr = inDiag.value.trim();
+        var d = parseFloat(inD.value), dg = parseFloat(inDiag.value);
+        var L = parseFloat(inL.value);
+        var rho = parseFloat(inDensity.value);
+        var qty = parseInt(inQty.value, 10);
+        svgEl.innerHTML = s.svg;
+        var mainArea = null, diagArea = null;
+        if (dStr !== "") {
+          if (!(d > 0)) { formulaEl.textContent = "請輸入大於 0 的尺寸。"; clearResult(); return; }
+          mainArea = s.area(d);
+        }
+        if (dgStr !== "") {
+          if (!(dg > 0)) {
+            formulaEl.textContent = mainArea !== null ? s.formula(d) : "請輸入尺寸。";
+            setMsg("對角尺寸必須大於 0。", "error");
+            clearResult(); return;
+          }
+          diagArea = s.diagArea(dg);
+        }
+        if (mainArea === null && diagArea === null) {
+          formulaEl.textContent = "請輸入尺寸。";
+          clearResult(); return;
+        }
+        var chosen, chosenName;
+        if (mainArea !== null && diagArea !== null) {
+          if (diagArea > mainArea) { chosen = diagArea; chosenName = "對角"; }
+          else { chosen = mainArea; chosenName = mainName; }
+        } else if (mainArea !== null) { chosen = mainArea; chosenName = mainName; }
+        else { chosen = diagArea; chosenName = "對角"; }
+        if (mainArea !== null) {
+          formulaEl.textContent = s.formula(d) + (diagArea !== null ? "；對角截面積 = " + fmt(diagArea) + " mm²" : "");
+        } else {
+          formulaEl.textContent = s.diagFormula(dg);
+        }
+        var extra = "";
+        if (mainArea !== null && diagArea !== null) {
+          extra = "截面積比較：" + mainName + "算出 " + fmt(mainArea) + " mm²、對角算出 " + fmt(diagArea) + " mm²，取較大值（" + chosenName + "）計算";
+        } else if (diagArea !== null) {
+          extra = "截面積由對角尺寸算出：" + fmt(diagArea) + " mm²";
+        }
+        if (!(L > 0) || !(rho > 0)) { clearResult(); return; }
+        showWeight(chosen * L, rho, qty, extra);
+      }
+
+      function calcUpdate() {
+        var s = SHAPES[curShape];
+        document.getElementById("label-d").textContent = s.dLabel;
+        document.getElementById("note-d").textContent = s.dNote;
+        document.getElementById("calc-figcap").textContent = s.cap;
+        document.getElementById("field-flat-w").hidden = curShape !== "flat";
+        document.getElementById("field-cone-d2").hidden = curShape !== "cone";
+        document.getElementById("field-cone-ang").hidden = curShape !== "cone";
+        document.getElementById("field-diag").hidden = !(curShape === "square" || curShape === "hex");
+        setMsg("");
+        if (curShape === "flat") updateFlat();
+        else if (curShape === "cone") updateCone();
+        else if (curShape === "square" || curShape === "hex") updateSquareHex();
+        else updateRound();
+      }
+      ["in-d", "in-l", "in-density", "in-qty", "in-flat-w", "in-cone-d2", "in-cone-ang", "in-diag"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function () {
+          if (coneDerivedId === id && this.value !== coneDerivedText) clearDerivedMark();
+          calcUpdate();
+        });
+      });
+      calcUpdate();
+
+      /* ================= 工作台（資料保存在本機） ================= */
+      var WB_KEY = "lengduan-workbench-v1";
+      var wb = { todos: [], projects: [], schedule: [], notes: [], habits: [], pomoDone: 0 };
+      var memFallback = null;
+      function wbSave() {
+        try { localStorage.setItem(WB_KEY, JSON.stringify(wb)); }
+        catch (e) { memFallback = JSON.stringify(wb); }
+      }
+      function wbLoad() {
+        var raw = null;
+        try { raw = localStorage.getItem(WB_KEY); } catch (e) { raw = memFallback; }
+        if (raw) {
+          try {
+            var p = JSON.parse(raw);
+            ["todos", "projects", "schedule", "notes", "habits"].forEach(function (k) {
+              if (Array.isArray(p[k])) wb[k] = p[k];
+            });
+            if (typeof p.pomoDone === "number") wb.pomoDone = p.pomoDone;
+          } catch (e) { /* 資料損壞時以空狀態開始 */ }
+        }
+      }
+      wbLoad();
+      function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function todayStr() {
+        var d = new Date();
+        return d.getFullYear() + " 年 " + (d.getMonth() + 1) + " 月 " + d.getDate() + " 日";
+      }
+      var WEEKDAYS = ["日", "一", "二", "三", "四", "五", "六"];
+
+      /* --- 分頁 --- */
+      var WB_TABS = [
+        ["todo", "今日待辦"], ["proj", "項目跟進"], ["sched", "日程安排"],
+        ["note", "靈感便籤"], ["habit", "習慣打卡"], ["pomo", "番茄專注"]
+      ];
+      var wbTabsEl = document.getElementById("wb-tabs");
+      WB_TABS.forEach(function (t, idx) {
+        var b = document.createElement("button");
+        b.type = "button"; b.textContent = t[1];
+        b.setAttribute("role", "tab");
+        if (idx === 0) b.classList.add("active");
+        b.addEventListener("click", function () {
+          wbTabsEl.querySelectorAll("button").forEach(function (x) { x.classList.toggle("active", x === b); });
+          WB_TABS.forEach(function (x) {
+            document.getElementById("panel-" + x[0]).classList.toggle("on", x[0] === t[0]);
+          });
+        });
+        wbTabsEl.appendChild(b);
+      });
+      document.getElementById("panel-todo").classList.add("on");
+
+      /* --- 今日待辦 --- */
+      document.getElementById("todo-date").textContent = "・" + todayStr();
+      var todoList = document.getElementById("todo-list");
+      function renderTodos() {
+        todoList.innerHTML = "";
+        if (!wb.todos.length) {
+          todoList.innerHTML = '<p class="empty">目前沒有待辦，把今天最重要的事先寫下來吧。</p>';
+        }
+        wb.todos.forEach(function (t) {
+          var row = document.createElement("div");
+          row.className = "todo-item";
+          var tick = document.createElement("button");
+          tick.type = "button";
+          tick.className = "tick" + (t.done ? " done" : "");
+          tick.textContent = t.done ? "✓" : "";
+          tick.setAttribute("aria-label", t.done ? "標記為未完成" : "標記為完成");
+          tick.addEventListener("click", function () { t.done = !t.done; wbSave(); renderTodos(); });
+          var txt = document.createElement("span");
+          txt.className = "todo-text" + (t.done ? " done" : "");
+          txt.textContent = t.text;
+          var del = document.createElement("button");
+          del.type = "button"; del.className = "icon-btn"; del.textContent = "✕";
+          del.setAttribute("aria-label", "刪除待辦");
+          del.addEventListener("click", function () {
+            wb.todos = wb.todos.filter(function (x) { return x.id !== t.id; });
+            wbSave(); renderTodos();
+          });
+          row.appendChild(tick); row.appendChild(txt); row.appendChild(del);
+          todoList.appendChild(row);
+        });
+        var done = wb.todos.filter(function (t) { return t.done; }).length;
+        document.getElementById("todo-summary").textContent =
+          wb.todos.length ? ("共 " + wb.todos.length + " 件，已完成 " + done + " 件。") : "";
+      }
+      document.getElementById("todo-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = document.getElementById("todo-input");
+        var v = inp.value.trim();
+        if (!v) return;
+        wb.todos.push({ id: uid(), text: v, done: false });
+        inp.value = "";
+        wbSave(); renderTodos();
+      });
+      renderTodos();
+
+      /* --- 項目跟進 --- */
+      var projList = document.getElementById("proj-list");
+      function statusClass(s) { return s === "進行中" ? "doing" : (s === "已完成" ? "done" : ""); }
+      function renderProjects() {
+        projList.innerHTML = "";
+        if (!wb.projects.length) {
+          projList.innerHTML = '<p class="empty">尚未建立項目。把正在跟進的案子、試模或客訴處理都放進來。</p>';
+        }
+        wb.projects.forEach(function (p) {
+          var row = document.createElement("div");
+          row.className = "proj-item";
+          var main = document.createElement("div");
+          main.className = "proj-main";
+          var head = document.createElement("div");
+          head.style.display = "flex"; head.style.gap = "9px"; head.style.alignItems = "center"; head.style.flexWrap = "wrap";
+          var nm = document.createElement("span"); nm.className = "proj-name"; nm.textContent = p.name;
+          var tag = document.createElement("span"); tag.className = "status-tag " + statusClass(p.status); tag.textContent = p.status;
+          head.appendChild(nm); head.appendChild(tag);
+          main.appendChild(head);
+          if (p.note) {
+            var nt = document.createElement("div"); nt.className = "proj-note"; nt.textContent = p.note;
+            main.appendChild(nt);
+          }
+          var bar = document.createElement("div"); bar.className = "proj-bar";
+          var fill = document.createElement("i"); fill.style.width = p.progress + "%";
+          bar.appendChild(fill); main.appendChild(bar);
+          var ctl = document.createElement("div"); ctl.className = "proj-ctl";
+          var sel = document.createElement("select");
+          ["未開始", "進行中", "已完成"].forEach(function (s) {
+            var o = document.createElement("option"); o.value = s; o.textContent = s;
+            if (s === p.status) o.selected = true;
+            sel.appendChild(o);
+          });
+          sel.setAttribute("aria-label", "項目狀態");
+          sel.addEventListener("change", function () {
+            p.status = sel.value;
+            if (p.status === "已完成") p.progress = 100;
+            wbSave(); renderProjects();
+          });
+          var rng = document.createElement("input");
+          rng.type = "range"; rng.min = "0"; rng.max = "100"; rng.step = "5"; rng.value = p.progress;
+          rng.setAttribute("aria-label", "完成進度");
+          var pct = document.createElement("span");
+          pct.style.fontSize = "13.5px"; pct.style.color = "var(--ink-2)"; pct.style.fontVariantNumeric = "tabular-nums";
+          pct.textContent = p.progress + "%";
+          rng.addEventListener("input", function () {
+            p.progress = parseInt(rng.value, 10);
+            fill.style.width = p.progress + "%";
+            pct.textContent = p.progress + "%";
+            if (p.progress === 100) p.status = "已完成"; else if (p.status === "已完成") p.status = "進行中";
+            tag.textContent = p.status; tag.className = "status-tag " + statusClass(p.status);
+            sel.value = p.status;
+            wbSave();
+          });
+          ctl.appendChild(sel); ctl.appendChild(rng); ctl.appendChild(pct);
+          main.appendChild(ctl);
+          var del = document.createElement("button");
+          del.type = "button"; del.className = "icon-btn"; del.textContent = "✕";
+          del.setAttribute("aria-label", "刪除項目");
+          del.addEventListener("click", function () {
+            wb.projects = wb.projects.filter(function (x) { return x.id !== p.id; });
+            wbSave(); renderProjects();
+          });
+          row.appendChild(main); row.appendChild(del);
+          projList.appendChild(row);
+        });
+      }
+      document.getElementById("proj-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = document.getElementById("proj-name").value.trim();
+        if (!name) return;
+        wb.projects.push({
+          id: uid(), name: name,
+          status: document.getElementById("proj-status").value,
+          note: document.getElementById("proj-note").value.trim(),
+          progress: 0
+        });
+        document.getElementById("proj-name").value = "";
+        document.getElementById("proj-note").value = "";
+        wbSave(); renderProjects();
+      });
+      renderProjects();
+
+      /* --- 日程安排 --- */
+      document.getElementById("sched-date").textContent = "・" + todayStr();
+      var schedList = document.getElementById("sched-list");
+      function renderSchedule() {
+        schedList.innerHTML = "";
+        var items = wb.schedule.slice().sort(function (a, b) { return a.time < b.time ? -1 : 1; });
+        if (!items.length) {
+          schedList.innerHTML = '<p class="empty">今天尚無日程。會議、送貨、客戶來訪都可以先排進來。</p>';
+        }
+        items.forEach(function (s) {
+          var row = document.createElement("div");
+          row.className = "sched-item";
+          var tm = document.createElement("span"); tm.className = "sched-time"; tm.textContent = s.time;
+          var tx = document.createElement("span"); tx.className = "sched-text"; tx.textContent = s.text;
+          var del = document.createElement("button");
+          del.type = "button"; del.className = "icon-btn"; del.textContent = "✕";
+          del.setAttribute("aria-label", "刪除日程");
+          del.addEventListener("click", function () {
+            wb.schedule = wb.schedule.filter(function (x) { return x.id !== s.id; });
+            wbSave(); renderSchedule();
+          });
+          row.appendChild(tm); row.appendChild(tx); row.appendChild(del);
+          schedList.appendChild(row);
+        });
+      }
+      document.getElementById("sched-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var time = document.getElementById("sched-time").value;
+        var text = document.getElementById("sched-text").value.trim();
+        if (!time || !text) return;
+        wb.schedule.push({ id: uid(), time: time, text: text });
+        document.getElementById("sched-text").value = "";
+        wbSave(); renderSchedule();
+      });
+      renderSchedule();
+
+      /* --- 靈感便籤 --- */
+      var noteList = document.getElementById("note-list");
+      function renderNotes() {
+        noteList.innerHTML = "";
+        if (!wb.notes.length) {
+          noteList.innerHTML = '<p class="empty">還沒有便籤。現場看到的改良點、想試的工法，先貼在這裡。</p>';
+          return;
+        }
+        wb.notes.slice().reverse().forEach(function (n) {
+          var card = document.createElement("div");
+          card.className = "note-card";
+          var p = document.createElement("p"); p.textContent = n.text;
+          var foot = document.createElement("div"); foot.className = "note-foot";
+          var tm = document.createElement("time"); tm.textContent = n.date;
+          var del = document.createElement("button");
+          del.type = "button"; del.className = "icon-btn"; del.textContent = "✕";
+          del.setAttribute("aria-label", "刪除便籤");
+          del.addEventListener("click", function () {
+            wb.notes = wb.notes.filter(function (x) { return x.id !== n.id; });
+            wbSave(); renderNotes();
+          });
+          foot.appendChild(tm); foot.appendChild(del);
+          card.appendChild(p); card.appendChild(foot);
+          noteList.appendChild(card);
+        });
+      }
+      document.getElementById("note-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = document.getElementById("note-input");
+        var v = inp.value.trim();
+        if (!v) return;
+        var d = new Date();
+        wb.notes.push({
+          id: uid(), text: v,
+          date: (d.getMonth() + 1) + "/" + d.getDate() + " " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0")
+        });
+        inp.value = "";
+        wbSave(); renderNotes();
+      });
+      renderNotes();
+
+      /* --- 習慣打卡 --- */
+      var habitList = document.getElementById("habit-list");
+      function mondayOfWeek() {
+        var d = new Date();
+        var day = (d.getDay() + 6) % 7; /* 週一為一週起點 */
+        d.setDate(d.getDate() - day);
+        d.setHours(0, 0, 0, 0);
+        return d;
+      }
+      function weekKey() { return mondayOfWeek().toISOString().slice(0, 10); }
+      (function () {
+        var m = mondayOfWeek();
+        document.getElementById("habit-week").textContent =
+          "・本週 " + (m.getMonth() + 1) + "/" + m.getDate() + " 起";
+      })();
+      function renderHabits() {
+        habitList.innerHTML = "";
+        if (!wb.habits.length) {
+          habitList.innerHTML = '<p class="empty">尚未建立習慣。從一件每天做得到的小事開始。</p>';
+        }
+        var todayIdx = (new Date().getDay() + 6) % 7;
+        var labels = ["一", "二", "三", "四", "五", "六", "日"];
+        wb.habits.forEach(function (h) {
+          if (h.week !== weekKey()) { h.week = weekKey(); h.days = [false, false, false, false, false, false, false]; }
+          var row = document.createElement("div");
+          row.className = "habit-row";
+          var head = document.createElement("div");
+          head.className = "habit-head";
+          var nm = document.createElement("span"); nm.className = "habit-name"; nm.textContent = h.name;
+          var cnt = document.createElement("span");
+          cnt.style.fontSize = "13px"; cnt.style.color = "var(--muted)";
+          var doneCount = h.days.filter(Boolean).length;
+          cnt.textContent = "本週 " + doneCount + " / 7";
+          var del = document.createElement("button");
+          del.type = "button"; del.className = "icon-btn"; del.textContent = "✕";
+          del.setAttribute("aria-label", "刪除習慣");
+          del.addEventListener("click", function () {
+            wb.habits = wb.habits.filter(function (x) { return x.id !== h.id; });
+            wbSave(); renderHabits();
+          });
+          head.appendChild(nm); head.appendChild(cnt); head.appendChild(del);
+          var days = document.createElement("div");
+          days.className = "habit-days";
+          h.days.forEach(function (done, di) {
+            var c = document.createElement("button");
+            c.type = "button";
+            c.className = "day-cell" + (done ? " done" : "") + (di === todayIdx ? " today" : "");
+            c.innerHTML = "<span>" + (done ? "✓" : labels[di]) + "</span><small>週" + labels[di] + "</small>";
+            c.setAttribute("aria-label", "週" + labels[di] + (done ? " 已打卡" : " 未打卡"));
+            c.addEventListener("click", function () {
+              h.days[di] = !h.days[di];
+              wbSave(); renderHabits();
+            });
+            days.appendChild(c);
+          });
+          row.appendChild(head); row.appendChild(days);
+          habitList.appendChild(row);
+        });
+      }
+      document.getElementById("habit-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var inp = document.getElementById("habit-input");
+        var v = inp.value.trim();
+        if (!v) return;
+        wb.habits.push({ id: uid(), name: v, week: weekKey(), days: [false, false, false, false, false, false, false] });
+        inp.value = "";
+        wbSave(); renderHabits();
+      });
+      renderHabits();
+
+      /* --- 番茄專注 --- */
+      var pomo = {
+        mode: "work", workMin: 25, breakMin: 5,
+        total: 25 * 60, left: 25 * 60, running: false, timer: null, audio: null
+      };
+      var clockEl = document.getElementById("pomo-clock");
+      var modeEl = document.getElementById("pomo-mode");
+      var fillEl = document.getElementById("pomo-fill");
+      var toggleBtn = document.getElementById("pomo-toggle");
+      function pomoRender() {
+        var m = Math.floor(pomo.left / 60), s = pomo.left % 60;
+        clockEl.textContent = String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+        modeEl.textContent = pomo.mode === "work" ? "專注時間" : "休息時間";
+        modeEl.style.color = pomo.mode === "work" ? "var(--accent)" : "var(--ok)";
+        modeEl.style.borderColor = pomo.mode === "work" ? "var(--accent)" : "var(--ok)";
+        fillEl.style.width = (pomo.total ? (100 * (1 - pomo.left / pomo.total)) : 0) + "%";
+        fillEl.style.background = pomo.mode === "work" ? "var(--accent)" : "var(--ok)";
+        toggleBtn.textContent = pomo.running ? "暫停" : (pomo.left < pomo.total ? "繼續" : (pomo.mode === "work" ? "開始專注" : "開始休息"));
+        document.getElementById("pomo-count").textContent =
+          "今日已完成 " + wb.pomoDone + " 個番茄。專注結束後自動切換到休息，休息結束會再提醒你回到工作。";
+        document.title = pomo.running
+          ? "(" + clockEl.textContent + ") " + (pomo.mode === "work" ? "專注中" : "休息中") + " — 冷鍛手記"
+          : "冷鍛手記 — 套筒與手工具的工作筆記";
+      }
+      function pomoBeep() {
+        try {
+          if (!pomo.audio) pomo.audio = new (window.AudioContext || window.webkitAudioContext)();
+          var ctx = pomo.audio;
+          if (ctx.state === "suspended") ctx.resume();
+          [0, 0.35, 0.7].forEach(function (off) {
+            var o = ctx.createOscillator(), g = ctx.createGain();
+            o.frequency.value = 880; o.type = "sine";
+            g.gain.setValueAtTime(0.0001, ctx.currentTime + off);
+            g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + off + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + off + 0.3);
+            o.connect(g); g.connect(ctx.destination);
+            o.start(ctx.currentTime + off); o.stop(ctx.currentTime + off + 0.32);
+          });
+        } catch (e) { /* 無聲環境下略過提示音 */ }
+      }
+      function pomoSetMode(mode) {
+        pomo.mode = mode;
+        pomo.total = pomo.left = (mode === "work" ? pomo.workMin : pomo.breakMin) * 60;
+      }
+      function pomoStop() {
+        pomo.running = false;
+        if (pomo.timer) { clearInterval(pomo.timer); pomo.timer = null; }
+      }
+      function pomoTick() {
+        pomo.left -= 1;
+        if (pomo.left <= 0) {
+          pomoStop();
+          pomoBeep();
+          if (pomo.mode === "work") {
+            wb.pomoDone += 1; wbSave();
+            pomoSetMode("break");
+          } else {
+            pomoSetMode("work");
+          }
+        }
+        pomoRender();
+      }
+      toggleBtn.addEventListener("click", function () {
+        if (pomo.running) { pomoStop(); }
+        else {
+          pomo.running = true;
+          pomo.timer = setInterval(pomoTick, 1000);
+        }
+        pomoRender();
+      });
+      document.getElementById("pomo-reset").addEventListener("click", function () {
+        pomoStop(); pomoSetMode(pomo.mode); pomoRender();
+      });
+      document.getElementById("pomo-skip").addEventListener("click", function () {
+        pomoStop(); pomoSetMode(pomo.mode === "work" ? "break" : "work"); pomoRender();
+      });
+      document.getElementById("pomo-durations").querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          pomo.workMin = parseInt(b.getAttribute("data-min"), 10);
+          document.getElementById("pomo-durations").querySelectorAll("button").forEach(function (x) {
+            x.classList.toggle("active", x === b);
+          });
+          if (pomo.mode === "work") { pomoStop(); pomoSetMode("work"); }
+          pomoRender();
+        });
+      });
+      pomoRender();
+    </script>
+  </body>
+</html>
